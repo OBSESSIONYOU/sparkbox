@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Obsession SparkBox">
+  <rect width="128" height="128" rx="24" fill="#111416"/>
+  <path d="M86 10 52 66h24l-16 52 38-64H72z" fill="#ffdd3d"/>
+  <text x="22" y="78" fill="#ffdd3d" font-family="Consolas, monospace" font-size="34" font-weight="800">OB</text>
+  <circle cx="101" cy="30" r="8" fill="#14b8a6"/>
+</svg>

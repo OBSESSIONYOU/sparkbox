@@ -1,0 +1,17 @@
+name: D1 Backup
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Block legacy plaintext database uploads
+        run: |
+          echo "::error::Legacy plaintext D1 uploads are disabled. Use the existing local encrypted backup."
+          exit 1

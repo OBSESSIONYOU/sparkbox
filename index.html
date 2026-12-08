@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="个人网站收藏、Markdown 笔记、AI 学习雷达与离线百宝箱。">
+    <meta name="theme-color" content="#f8d84a">
+    <meta property="og:title" content="SparkBox">
+    <meta property="og:description" content="个人 AI 雷达、网站收藏、Markdown 笔记与离线百宝箱。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SparkBox">
+    <meta name="twitter:card" content="summary">
+    <title>SparkBox</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.webmanifest">
+    <script src="theme-boot.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="collection-polish.css">
+    <link rel="stylesheet" href="ui-refresh.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">跳到主要内容</a>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Obsession SparkBox 首页">
+          <span class="brand-mark obsession-mark" aria-hidden="true">
+            <span>OB</span>
+            <span class="bolt-tail">⚡</span>
+          </span>
+          <span>
+            <span class="brand-name">Obsession SparkBox</span>
+            <span class="brand-note">收藏、笔记与个人百宝箱</span>
+          </span>
+        </a>
+
+        <div class="topbar-actions">
+          <button class="button subtle" id="adminModeButton" type="button">
+            <span class="button-icon" aria-hidden="true">◎</span>
+            管理员模式
+          </button>
+          <button class="button subtle" id="themeToggleButton" type="button">
+            <span class="button-icon" aria-hidden="true">⚡</span>
+            电气主题
+          </button>
+          <button class="button subtle" id="openQuickLauncher" type="button">
+            <span class="button-icon" aria-hidden="true">⌘</span>
+            快速打开
+          </button>
+          <button class="button subtle" id="openDailyRadarButton" type="button">
+            <span class="button-icon" aria-hidden="true">◈</span>
+            雷达/学习
+          </button>
+          <button class="button subtle" id="openToolboxButton" type="button">
+            <span class="button-icon" aria-hidden="true">▣</span>
+            百宝箱
+          </button>
+          <details class="topbar-more" id="topbarMoreMenu">
+            <summary class="button subtle">
+              <span class="button-icon" aria-hidden="true">⋯</span>
+              更多
+            </summary>
+            <div class="topbar-more-menu">
+          <button class="button subtle mobile-theme-toggle" id="mobileThemeToggle" type="button">主题：夜间主题</button>
+          <button class="button subtle" id="openShortcutsDialog" type="button">键盘快捷键</button>
+          <button class="button subtle" id="randomPickButton" type="button">
+            <span class="button-icon" aria-hidden="true">↯</span>
+            随机一个
+          </button>
+          <button class="button subtle" id="readingListFilterButton" type="button" aria-pressed="false">
+            <span class="button-icon" aria-hidden="true">🔖</span>
+            稍后读
+          </button>
+          <button class="button primary" id="openSmartDialog" type="button">
+            <span class="button-icon" aria-hidden="true">✦</span>
+            智能添加
+          </button>
+          <button class="button subtle" id="openAddDialog" type="button">
+            <span class="button-icon" aria-hidden="true">+</span>
+            手动添加
+          </button>
+          <button class="button subtle" id="openNoteDialog" type="button">
+            <span class="button-icon" aria-hidden="true">✎</span>
+            写笔记
+          </button>
+          <button class="button subtle admin-only-control" id="openManageDialog" type="button" hidden>
+            <span class="button-icon" aria-hidden="true">#</span>
+            分类标签
+          </button>
+          <button class="button subtle admin-only-control" id="openDuplicatesDialog" type="button" hidden>
+            <span class="button-icon" aria-hidden="true">≋</span>
+            重复项
+          </button>
+          <button class="button subtle admin-only-control" id="checkLinksButton" type="button" hidden>
+            <span class="button-icon" aria-hidden="true">⌁</span>
+            失效检测
+          </button>
+          <button class="button subtle" id="importButton" type="button">
+            <span class="button-icon" aria-hidden="true">↑</span>
+            导入
+          </button>
+          <button class="button subtle" id="openCaptureHelp" type="button">桌面快速收藏</button>
+          <label class="export-mode" for="exportMode">
+            <span class="visually-hidden">导出模式</span>
+            <select id="exportMode">
+              <option value="share">分享格式</option>
+              <option value="backup">完整备份</option>
+              <option value="bookmarks">浏览器书签</option>
+            </select>
+          </label>
+          <button class="button subtle" id="exportButton" type="button">
+            <span class="button-icon" aria-hidden="true">↓</span>
+            导出
+          </button>
+          <button class="button subtle" id="exportCategoryButton" type="button" title="按分类单独导出为 Markdown / CSV / HTML / JSON">
+            <span class="button-icon" aria-hidden="true">⇊</span>
+            分类导出
+          </button>
+          <button class="button subtle" id="installAppButton" type="button">
+            <span class="button-icon" aria-hidden="true">⌂</span>
+            安装到手机
+          </button>
+          <button class="button subtle admin-only-control" id="backupButton" type="button" hidden>
+            <span class="button-icon" aria-hidden="true">⇩</span>
+            完整备份
+          </button>
+            </div>
+          </details>
+          <input id="importInput" class="visually-hidden" type="file" accept="application/json,.json,text/html,.html,.htm">
+        </div>
+      </header>
+
+      <div class="admin-status-bar" id="adminStatusBar" role="status" aria-live="polite"></div>
+      <button class="button subtle" id="retryPreferencesButton" type="button" hidden>重试同步</button>
+      <div class="offline-notice" id="offlineNotice" role="status" aria-live="polite" hidden></div>
+      <div class="update-banner" id="updateBanner" role="status" aria-live="polite" hidden>
+        <span>发现新版本；当前页面不会自动刷新，准备好后再更新。</span>
+        <button class="button subtle" id="updateReloadButton" type="button">立即刷新</button>
+      </div>
+      <div class="update-banner draft-banner" id="draftBanner" role="status" aria-live="polite" hidden>
+        <span id="draftBannerText">发现未完成内容，可在当前标签页恢复。</span>
+        <span class="draft-banner-actions">
+          <select id="draftSelect" aria-label="选择要恢复的草稿" hidden></select>
+          <button class="button subtle" id="restoreDraftButton" type="button">恢复草稿</button>
+          <button class="button text-button" id="dismissDraftButton" type="button">放弃</button>
+        </span>
+      </div>
+
+      <main class="workspace" id="mainContent" aria-labelledby="pageTitle">
+        <section class="hero-panel">
+          <div class="hero-copy">
+            <p class="eyebrow">Obsession SparkBox</p>
+            <h1 id="pageTitle">obsession 的网站收藏与个人百宝箱。</h1>
+            <p class="hero-note">把常用网站、灵感笔记和轻量工具收在一个干净入口里，热点和学习内容放进独立面板。</p>
+            <div class="hero-actions" aria-label="主要操作">
+              <button class="button primary" id="heroSearchButton" type="button">搜索收藏</button>
+              <button class="button subtle" id="heroSmartAddButton" type="button">保存新链接</button>
+              <button class="button subtle" id="heroNoteButton" type="button">写独立笔记</button>
+            </div>
+          </div>
+
+          <div class="hero-board" aria-label="收藏概览">
+            <div class="metric">
+              <span class="metric-value" id="totalCount">0</span>
+              <span class="metric-label">收藏</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value" id="noteCount">0</span>
+              <span class="metric-label">笔记</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value" id="categoryCount">0</span>
+              <span class="metric-label">分类</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value" id="tagCount">0</span>
+              <span class="metric-label">标签</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="controls-panel" aria-label="收藏筛选">
+          <div class="control-primary-row">
+            <div class="search-field">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="searchInput" type="search" aria-label="搜索收藏和笔记" placeholder="多关键词、#标签、site:域名" title="支持空格组合关键词、#标签、type:note、type:link、site:github.com、is:unread、is:favorite、before:2026-10-22、after:2026-01-01；日期包含当天">
+              <button class="search-clear" id="clearSearchButton" type="button" aria-label="清空搜索" hidden>×</button>
+            </div>
+
+            <label class="select-field" for="sortSelect">
+              <span>排序</span>
+              <select id="sortSelect">
+                <option value="favorite">置顶优先</option>
+                <option value="newest">最近收藏</option>
+                <option value="opens">最常用</option>
+                <option value="title">标题 A-Z</option>
+                <option value="category">分类</option>
+              </select>
+            </label>
+
+            <label class="select-field" id="useCaseFilterWrap" for="useCaseFilter">
+              <span>用途</span>
+              <select id="useCaseFilter">
+                <option value="">全部用途</option>
+              </select>
+            </label>
+
+            <label class="select-field admin-only-control" id="visibilityFilterWrap" for="visibilityFilter" hidden>
+              <span>可见范围</span>
+              <select id="visibilityFilter">
+                <option value="all">全部</option>
+                <option value="public">公开</option>
+                <option value="private">私有</option>
+              </select>
+            </label>
+
+            <label class="inline-toggle admin-only-control" id="includeLocalToggleWrap" hidden>
+              <input id="includeLocalToggle" type="checkbox">
+              <span>显示本机/示例</span>
+            </label>
+          </div>
+
+          <div class="control-view-row">
+            <div class="saved-view-controls">
+              <label class="select-field compact-select" for="savedViewSelect">
+                <span>常用视图</span>
+                <select id="savedViewSelect">
+                  <option value="">选择视图</option>
+                </select>
+              </label>
+              <button class="button subtle" id="saveFilterViewButton" type="button">保存视图</button>
+              <button class="button subtle" id="densityToggleButton" type="button">紧凑视图</button>
+              <button class="button subtle" id="manageFilterViewsButton" type="button" disabled>管理视图</button>
+            </div>
+            <details class="search-guide" id="searchGuide">
+              <summary>搜索用法</summary>
+              <div class="search-guide-content">
+                <p>用空格组合关键词，点下面的示例试一试。</p>
+                <div class="search-examples" aria-label="搜索示例">
+                  <button type="button" data-search-example="is:favorite">置顶收藏</button>
+                  <button type="button" data-search-example="is:unread">稍后读</button>
+                  <button type="button" data-search-example="type:note">只看笔记</button>
+                </div>
+                <p><code>#标签</code> · <code>site:github.com</code></p>
+                <p><code>after:2026-01-01 before:2026-12-31</code><br>按收藏日期筛选，包含当天。</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="recent-panel" id="recentPanel" hidden aria-labelledby="recentTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Recent spark</p>
+              <h2 id="recentTitle">最近使用</h2>
+            </div>
+            <button class="text-button" id="clearRecentButton" type="button">清空</button>
+          </div>
+          <div class="recent-list" id="recentList"></div>
+        </section>
+
+        <div class="content-grid">
+          <aside class="filter-panel" aria-label="分类和标签">
+            <div class="filter-section">
+              <div class="panel-title-row">
+                <h2>分类</h2>
+                <span class="panel-title-actions">
+                  <button class="text-button" id="exportCurrentCategory" type="button" title="导出当前分类">导出</button>
+                  <button class="text-button admin-only-control" id="manageCategoriesButton" type="button" hidden>编辑</button>
+                </span>
+              </div>
+              <div class="chip-list" id="categoryList"></div>
+            </div>
+
+            <div class="filter-section">
+              <div class="panel-title-row">
+                <h2>标签</h2>
+                <button class="text-button admin-only-control" id="manageTagsButton" type="button" hidden>编辑</button>
+              </div>
+              <div class="tag-lookup" id="tagLookup" hidden>
+                <label class="tag-lookup-label" for="tagLookupInput">查找标签</label>
+                <div class="tag-lookup-field">
+                  <input id="tagLookupInput" type="search" autocomplete="off" placeholder="输入标签名称" aria-controls="tagList" aria-describedby="tagLookupStatus">
+                  <button class="tag-lookup-clear" id="clearTagLookup" type="button" aria-label="清空标签查找" hidden>×</button>
+                </div>
+                <p class="tag-lookup-status" id="tagLookupStatus" role="status" aria-live="polite" hidden></p>
+              </div>
+              <div class="tag-list" id="tagList"></div>
+            </div>
+          </aside>
+
+          <section class="results-panel" aria-busy="false">
+            <div class="results-head">
+              <div>
+                <p class="eyebrow">Collection</p>
+                <h2 id="resultsTitle">全部收藏</h2>
+                <p id="resultsMeta" role="status" aria-live="polite" aria-atomic="true">0 个结果</p>
+              </div>
+              <button class="text-button clear-button" id="clearFilters" type="button">清除筛选</button>
+            </div>
+
+            <div class="active-filters" id="activeFilters" hidden></div>
+            <button class="button subtle" id="retryRemoteButton" type="button" hidden>重试读取云端内容</button>
+
+            <div class="bulk-bar" id="bulkBar" hidden>
+              <div class="bulk-selection-summary">
+              <label class="bulk-check">
+                <input id="selectAllVisible" type="checkbox">
+                <span>全选全部筛选结果</span>
+              </label>
+              <span class="bulk-count" id="bulkSelectedCount">已选择 0 项</span>
+              <button class="text-button" id="clearBulkSelection" type="button">清空</button>
+              </div>
+              <div class="bulk-actions" role="group" aria-label="批量操作">
+              <button class="button subtle" id="bulkSetPublic" type="button">设为公开</button>
+              <button class="button subtle" id="bulkSetPrivate" type="button">设为私有</button>
+              <button class="button subtle" id="bulkSetCategory" type="button">修改分类</button>
+              <button class="button subtle" id="bulkAddTags" type="button">添加标签</button>
+              <button class="button subtle" id="bulkRemoveTags" type="button">移除标签</button>
+              </div>
+            </div>
+
+            <div class="link-grid" id="linkGrid"></div>
+            <div class="result-pagination" id="resultPagination" hidden>
+              <p id="resultsProgress" role="status" aria-live="polite"></p>
+              <button class="button subtle" id="loadMoreResults" type="button">显示更多</button>
+            </div>
+            <div class="empty-state" id="emptyState" hidden>
+              <span class="empty-state-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+              </span>
+              <h3 id="emptyStateTitle">没有匹配的内容</h3>
+              <p id="emptyStateMessage">换个关键词，或添加一个新的收藏/笔记。</p>
+              <div class="empty-state-actions">
+                <button class="button primary" id="emptyAddLink" type="button">保存新链接</button>
+                <button class="button subtle" id="emptyWriteNote" type="button" hidden>写一篇笔记</button>
+                <button class="button subtle" id="emptyClearFilters" type="button" hidden>清除筛选，查看全部</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="手机导航">
+      <button type="button" data-mobile-action="home" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+        </span>
+        <span class="nav-label">收藏</span>
+      </button>
+      <button type="button" data-mobile-action="search">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <span class="nav-label">搜索</span>
+      </button>
+      <button type="button" data-mobile-action="add">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+        </span>
+        <span class="nav-label">添加</span>
+      </button>
+      <button type="button" data-mobile-action="tools">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        </span>
+        <span class="nav-label">工具</span>
+      </button>
+    </nav>
+
+    <dialog class="app-dialog" id="filterViewsDialog" aria-labelledby="filterViewsTitle">
+      <div class="dialog-panel">
+        <div class="dialog-head">
+          <div><p class="eyebrow">Saved views</p><h2 id="filterViewsTitle">管理常用视图</h2></div>
+          <button class="icon-button" id="closeFilterViewsDialog" type="button" aria-label="关闭视图管理">×</button>
+        </div>
+        <p class="filter-view-hint">视图保存筛选条件。更新或删除视图不会更改收藏内容。</p>
+        <div class="filter-view-list" id="filterViewsList"></div>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog" id="linkDialog" aria-labelledby="dialogTitle">
+      <form id="linkForm" method="dialog" novalidate>
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">New bookmark</p>
+            <h2 id="dialogTitle">手动添加链接</h2>
+          </div>
+          <button class="icon-button" id="closeDialog" type="button" aria-label="关闭">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>标题</span>
+            <input name="title" autocomplete="off" placeholder="留空将用网址自动命名，例如 OpenAI Docs">
+          </label>
+          <label>
+            <span>网址</span>
+            <input name="url" type="url" required autocomplete="off" placeholder="https://" aria-describedby="linkUrlError urlChangePreview">
+            <small class="field-error" id="linkUrlError" role="alert" hidden></small>
+            <small class="field-hint" id="urlChangePreview" hidden></small>
+          </label>
+          <label>
+            <span>分类</span>
+            <select id="categorySelect" name="categorySelect" required>
+              <option value="">选择分类</option>
+              <option value="__new__">新分类...</option>
+            </select>
+            <input id="categoryCustomInput" name="categoryCustom" autocomplete="off" placeholder="输入新分类" hidden>
+          </label>
+          <label>
+            <span>标签</span>
+            <input name="tags" autocomplete="off" placeholder="用逗号分隔，例如：API, 模型">
+          </label>
+          <label>
+            <span>用途</span>
+            <input name="useCase" autocomplete="off" placeholder="研究 / 写作 / 开发 / 灵感">
+          </label>
+          <label class="full">
+            <span>备注</span>
+            <textarea name="description" rows="4" placeholder="这个链接适合什么时候回来查"></textarea>
+          </label>
+          <label>
+            <span>可见范围</span>
+            <select name="visibility">
+              <option value="private">仅自己可见</option>
+              <option value="public">公开，朋友可见</option>
+            </select>
+          </label>
+          <label class="checkbox-line">
+            <input name="favorite" type="checkbox">
+            <span>置顶</span>
+          </label>
+        </div>
+
+        <section class="note-panel" id="linkNoteSection">
+          <div class="note-panel-head">
+            <div>
+              <span>笔记</span>
+              <p>保存一份文字或 Markdown 笔记；也可以从本机导入 .txt/.md。</p>
+            </div>
+          </div>
+          <textarea id="noteTextarea" name="note" rows="8" placeholder="可以写使用场景、账号备注、提示词、教程摘要等。"></textarea>
+          <div class="note-import-row">
+            <button class="button subtle" id="importNoteButton" type="button">导入 .txt/.md</button>
+            <input id="noteImportInput" class="visually-hidden" type="file" accept=".txt,.md,text/plain,text/markdown">
+            <span id="noteImportStatus" class="note-status" role="status" hidden></span>
+          </div>
+        </section>
+
+        <div class="dialog-actions">
+          <button class="button danger" id="deleteLinkButton" type="button" hidden>删除链接</button>
+          <span class="editor-save-status" id="linkSaveStatus" role="status" hidden></span>
+          <span class="dialog-spacer"></span>
+          <button class="button subtle" id="cancelDialog" type="button">取消</button>
+          <button class="button primary" id="linkSubmitButton" type="submit">保存链接</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog" id="noteDialog" aria-labelledby="noteDialogTitle">
+      <form id="noteForm" method="dialog">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">Standalone note</p>
+            <h2 id="noteDialogTitle">写笔记</h2>
+          </div>
+          <button class="icon-button" id="closeNoteDialog" type="button" aria-label="关闭">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>标题</span>
+            <input name="title" required autocomplete="off" placeholder="例如：常用提示词">
+          </label>
+          <label>
+            <span>分类</span>
+            <select id="noteCategorySelect" name="categorySelect" required>
+              <option value="">选择分类</option>
+              <option value="__new__">新分类...</option>
+            </select>
+            <input id="noteCategoryCustomInput" name="categoryCustom" autocomplete="off" placeholder="输入新分类" hidden>
+          </label>
+          <label>
+            <span>标签</span>
+            <input name="tags" autocomplete="off" placeholder="用逗号分隔，例如：写作, 提示词">
+          </label>
+          <label>
+            <span>用途</span>
+            <input name="useCase" autocomplete="off" placeholder="研究 / 写作 / 开发 / 灵感">
+          </label>
+          <label>
+            <span>可见范围</span>
+            <select name="visibility">
+              <option value="private">仅自己可见</option>
+              <option value="public">公开，朋友可见</option>
+            </select>
+          </label>
+          <label class="full">
+            <span>正文</span>
+            <textarea name="content" rows="10" required placeholder="写下提示词、教程摘要、账号说明或待办。"></textarea>
+          </label>
+          <div class="voice-note-row">
+            <button class="button subtle" id="noteVoiceButton" type="button" hidden>🎤 语音输入</button>
+            <span id="noteVoiceStatus" class="note-status" role="status" hidden></span>
+          </div>
+          <label class="checkbox-line">
+            <input name="favorite" type="checkbox">
+            <span>置顶</span>
+          </label>
+        </div>
+
+        <div class="dialog-actions">
+          <button class="button danger" id="deleteNoteButton" type="button" hidden>删除笔记</button>
+          <span class="editor-save-status" id="noteSaveStatus" role="status" hidden></span>
+          <span class="dialog-spacer"></span>
+          <button class="button subtle" id="cancelNoteDialog" type="button">取消</button>
+          <button class="button primary" id="noteSubmitButton" type="submit">保存笔记</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog smart-dialog" id="smartDialog" aria-labelledby="smartDialogTitle">
+      <div class="dialog-panel">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">Smart import</p>
+            <h2 id="smartDialogTitle">智能添加网站</h2>
+          </div>
+          <button class="icon-button" id="closeSmartDialog" type="button" aria-label="关闭">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+
+        <div class="smart-mode-tabs" role="tablist" aria-label="智能添加模式">
+          <button class="smart-mode-tab is-active" id="smartUrlModeButton" type="button" role="tab" aria-selected="true" aria-controls="smartUrlPanel">
+            输入网址
+          </button>
+          <button class="smart-mode-tab" id="smartImageModeButton" type="button" role="tab" aria-selected="false" aria-controls="smartImageForm">
+            图片识别
+          </button>
+        </div>
+
+        <form class="smart-analyze" id="smartAnalyzeForm">
+          <input class="visually-hidden" name="username" autocomplete="username" value="admin" tabindex="-1">
+          <label>
+            <span>管理员口令</span>
+            <input id="adminTokenInput" name="token" type="password" autocomplete="current-password">
+          </label>
+          <label class="checkbox-line admin-session-option">
+            <input id="rememberAdminDevice" type="checkbox">
+            <span>信任此设备 30 天</span>
+          </label>
+          <div class="smart-url-panel" id="smartUrlPanel">
+            <label>
+              <span>网站网址</span>
+              <input id="smartUrlInput" name="url" type="url" required autocomplete="off" placeholder="https://">
+            </label>
+            <button class="button primary" id="smartAnalyzeButton" type="submit">识别</button>
+          </div>
+
+          <div class="smart-image-panel" id="smartImageForm" hidden>
+            <input class="visually-hidden" id="smartImageInput" name="image" type="file" accept="image/png,image/jpeg,image/webp">
+            <button class="smart-image-paste-zone" id="smartImagePasteZone" type="button" aria-describedby="smartImagePasteHint">
+              <span class="smart-image-paste-title">粘贴截图 / 拖拽图片 / 点击上传</span>
+              <span class="smart-image-paste-text" id="smartImagePasteHint">支持 Ctrl + V、PNG/JPG/WebP，最多 4MB；一张图可识别多个网站候选。</span>
+            </button>
+            <div class="smart-image-preview" id="smartImagePreview" hidden>
+              <div class="smart-image-preview-frame">
+                <img id="smartImagePreviewImg" hidden alt="">
+              </div>
+              <div class="smart-image-preview-meta">
+                <strong id="smartImagePreviewName">已选择截图</strong>
+                <span id="smartImagePreviewInfo">正在加载预览...</span>
+              </div>
+            </div>
+            <button class="button primary" id="smartImageAnalyzeButton" type="button">识别图片</button>
+            <p class="smart-image-privacy" id="providerPrivacyText">
+              隐私提示：截图会发送到你在后台或下方配置的视觉模型服务；原图不会写入 D1，也不会进入备份。
+            </p>
+          </div>
+
+          <details class="provider-settings">
+            <summary>高级接口设置</summary>
+            <div class="provider-grid">
+              <label>
+                <span>中转站地址</span>
+                <input id="providerBaseUrlInput" name="providerBaseUrl" type="url" autocomplete="off" placeholder="https://api.openai.com/v1">
+              </label>
+              <label>
+                <span>模型</span>
+                <input id="providerModelInput" name="providerModel" autocomplete="off" placeholder="留空用后台默认">
+              </label>
+              <label>
+                <span>接口类型</span>
+                <select id="providerModeInput" name="providerMode">
+                  <option value="auto">自动</option>
+                  <option value="responses">Responses</option>
+                  <option value="chat">Chat Completions</option>
+                </select>
+              </label>
+              <label>
+                <span>API Key</span>
+                <input id="providerApiKeyInput" name="providerApiKey" type="password" autocomplete="off" placeholder="留空用 Cloudflare secret">
+              </label>
+            </div>
+            <div class="provider-key-actions">
+              <label class="provider-remember">
+                <input id="rememberProviderApiKey" type="checkbox">
+                <span>在此设备记住 API Key</span>
+              </label>
+              <button class="button ghost" id="clearProviderApiKey" type="button">清除密钥</button>
+            </div>
+            <p class="provider-security-note">
+              默认只保留到本次浏览器会话结束；仅在私人设备上选择长期保存。
+            </p>
+          </details>
+        </form>
+
+        <p class="smart-status" id="smartStatus" role="status" aria-live="polite" hidden></p>
+
+        <section class="smart-candidates" id="smartImageCandidates" hidden aria-label="图片识别候选收藏">
+          <div class="smart-candidates-head">
+            <div>
+              <p class="eyebrow">Image import</p>
+              <h3>识别到的网站</h3>
+            </div>
+            <button class="button primary" id="smartImageSaveSelected" type="button">保存选中</button>
+          </div>
+          <div class="smart-candidate-list" id="smartImageCandidateList"></div>
+        </section>
+
+        <form class="smart-preview-form" id="smartPreviewForm" hidden>
+          <div class="smart-preview-card">
+            <div class="preview-media is-placeholder" id="smartPreviewMedia">
+              <img class="preview-image" id="smartPreviewImage" alt="" hidden>
+              <span class="preview-placeholder" id="smartPreviewPlaceholder">AI</span>
+            </div>
+
+            <div class="form-grid">
+              <label>
+                <span>标题</span>
+                <input name="title" required autocomplete="off">
+              </label>
+              <label>
+                <span>网址</span>
+                <input name="url" type="url" required autocomplete="off">
+              </label>
+              <label>
+                <span>分类</span>
+                <select id="smartCategorySelect" name="categorySelect" required>
+                  <option value="">选择分类</option>
+                  <option value="__new__">新分类...</option>
+                </select>
+                <input id="smartCategoryCustomInput" name="categoryCustom" autocomplete="off" placeholder="输入新分类" hidden>
+              </label>
+              <label>
+                <span>标签</span>
+                <input name="tags" autocomplete="off">
+              </label>
+              <label>
+                <span>用途</span>
+                <input name="useCase" autocomplete="off" placeholder="研究 / 写作 / 开发 / 灵感">
+              </label>
+              <label class="full">
+                <span>中文介绍</span>
+                <textarea name="description" rows="4"></textarea>
+              </label>
+              <label>
+                <span>封面图</span>
+                <input name="imageUrl" type="url" autocomplete="off">
+              </label>
+              <label>
+                <span>图标</span>
+                <input name="faviconUrl" type="url" autocomplete="off">
+              </label>
+              <label>
+                <span>可见范围</span>
+                <select name="visibility">
+                  <option value="private">仅自己可见</option>
+                  <option value="public">公开，朋友可见</option>
+                </select>
+              </label>
+              <label class="checkbox-line">
+                <input name="favorite" type="checkbox">
+                <span>置顶</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="dialog-actions">
+            <button class="button subtle" id="cancelSmartDialog" type="button">取消</button>
+            <button class="button primary" id="smartSaveButton" type="submit">保存到云端</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog" id="captureHelpDialog" aria-labelledby="captureHelpTitle">
+      <div class="dialog-panel">
+        <div class="dialog-head">
+          <h2 id="captureHelpTitle">桌面快速收藏</h2>
+          <button class="icon-button" id="closeCaptureHelp" type="button" aria-label="关闭">×</button>
+        </div>
+        <p><a class="button primary" href="./sparkbox-extension.zip" download>下载 Chrome / Edge 收藏扩展</a></p>
+        <p class="field-hint">解压后，在浏览器的扩展程序页面开启开发者模式，加载解压后的文件夹。登录管理员模式后，点工具栏图标即可选择分类并收藏当前网页。</p>
+        <p>将下面的“保存到 SparkBox”拖到浏览器书签栏。在网页中选中文字后点击该书签，即可带入网址、标题和摘录。</p>
+        <p><a class="button subtle" id="desktopBookmarklet" href="#">保存到 SparkBox</a></p>
+        <p class="field-hint">也可以复制书签地址，手动新建浏览器书签。部分网站限制书签运行时，可直接复制网址并使用手动添加。</p>
+        <button class="button subtle" id="copyDesktopBookmarklet" type="button">复制书签地址</button>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog" id="readingDialog" aria-labelledby="readingTitle">
+      <form id="readingForm" method="dialog">
+        <div class="dialog-head">
+          <h2 id="readingTitle">正文与摘录</h2>
+          <button class="icon-button" id="closeReadingDialog" type="button" aria-label="关闭">×</button>
+        </div>
+        <div class="form-grid">
+          <label class="full"><span>标题</span><input id="readingArticleTitle" maxlength="120" autocomplete="off"></label>
+          <label class="full"><span>原网址</span><input id="readingArticleUrl" type="url" required autocomplete="off"></label>
+          <label class="full"><span>正文 / 摘录</span><textarea id="readingArticleText" rows="12" maxlength="16000" placeholder="粘贴选中文字，或点击提取正文。"></textarea></label>
+          <label class="full"><span>我的批注</span><textarea id="readingAnnotation" rows="3" maxlength="2000" placeholder="记录自己的想法，可留空。"></textarea></label>
+        </div>
+        <p class="field-hint" id="readingStatus" role="status" aria-live="polite">检查内容后，可保存为私有笔记。</p>
+        <div class="dialog-actions">
+          <button class="button subtle" id="fetchArticleButton" type="button">提取正文</button>
+          <button class="button subtle" id="saveCaptureLinkButton" type="button">编辑并收藏网址</button>
+          <button class="button primary" id="saveArticleNoteButton" type="button">编辑并保存笔记</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog launcher-dialog" id="quickLauncherDialog" aria-labelledby="quickLauncherTitle">
+      <div class="dialog-panel">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">Ctrl + K</p>
+            <h2 id="quickLauncherTitle">快速打开</h2>
+          </div>
+          <button class="icon-button" id="closeQuickLauncher" type="button" aria-label="关闭">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+
+        <label class="launcher-search" for="quickLauncherInput">
+          <span aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input id="quickLauncherInput" type="search" role="combobox" aria-expanded="true" aria-controls="quickLauncherResults" aria-autocomplete="list" aria-activedescendant="" aria-label="快捷搜索收藏和功能" aria-describedby="quickLauncherStatus" autocomplete="off" placeholder="搜索网站、笔记、分类、用途或标签">
+        </label>
+        <p class="field-hint" id="quickLauncherStatus" role="status" aria-live="polite"></p>
+        <div class="launcher-results" id="quickLauncherResults" role="listbox" aria-label="搜索结果"></div>
+        <div class="launcher-foot" aria-hidden="true">
+          <span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> 选择</span>
+          <span><kbd class="kbd">↵</kbd> 打开</span>
+          <span><kbd class="kbd">esc</kbd> 关闭</span>
+          <span><kbd class="kbd">?</kbd> 快捷键</span>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog shortcuts-dialog" id="shortcutsDialog" aria-labelledby="shortcutsTitle">
+      <div class="dialog-panel">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">Keyboard</p>
+            <h2 id="shortcutsTitle">键盘快捷键</h2>
+          </div>
+          <button class="icon-button" id="closeShortcutsDialog" type="button" aria-label="关闭快捷键">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div class="shortcut-groups">
+          <section class="shortcut-group" aria-labelledby="shortcutGroupSearch">
+            <h3 id="shortcutGroupSearch">搜索与打开</h3>
+            <div class="shortcut-row"><span>打开命令面板</span><span class="shortcut-keys"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd></span></div>
+            <div class="shortcut-row"><span>聚焦搜索框</span><span class="shortcut-keys"><kbd class="kbd">/</kbd></span></div>
+            <div class="shortcut-row"><span>在面板中上下移动</span><span class="shortcut-keys"><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd></span></div>
+            <div class="shortcut-row"><span>打开当前结果</span><span class="shortcut-keys"><kbd class="kbd">Enter</kbd></span></div>
+          </section>
+          <section class="shortcut-group" aria-labelledby="shortcutGroupPanels">
+            <h3 id="shortcutGroupPanels">面板与弹窗</h3>
+            <div class="shortcut-row"><span>清空搜索 / 关闭面板</span><span class="shortcut-keys"><kbd class="kbd">Esc</kbd></span></div>
+            <div class="shortcut-row"><span>打开这张快捷键表</span><span class="shortcut-keys"><kbd class="kbd">?</kbd></span></div>
+          </section>
+        </div>
+        <p class="shortcut-hint">在输入框里打字时不会触发这些快捷键；主题切换在顶栏按钮或“更多”菜单里。</p>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog daily-radar-dialog" id="dailyRadarDialog" aria-labelledby="dailyRadarTitle">
+      <div class="dialog-panel">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">Radar & study</p>
+            <h2 id="dailyRadarTitle">雷达/学习</h2>
+          </div>
+          <button class="icon-button" id="closeDailyRadar" type="button" aria-label="关闭">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+
+        <section class="daily-radar-panel" id="dailyRadarPanel" aria-labelledby="dailyRadarTitle">
+          <div class="daily-radar-intro">
+            <div>
+              <p class="eyebrow">Daily radar</p>
+              <h3>按领域找新项目、论文和单词复习</h3>
+            </div>
+            <p>输入一个领域或关键词，SparkBox 会拉取对应的 GitHub 项目和论文摘要；单词学习进度只保存在当前浏览器，不会上传云端。</p>
+          </div>
+
+          <form class="daily-search-form" id="dailySearchForm">
+            <label class="search-field" for="dailyTopicInput">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="dailyTopicInput" type="search" autocomplete="off" placeholder="输入领域或关键词，例如 robotics、design、finance">
+            </label>
+            <button class="button primary" id="dailySearchButton" type="submit">搜索</button>
+            <button class="button subtle" id="dailyRefreshButton" type="button">刷新</button>
+          </form>
+
+          <div class="topic-chip-row" id="dailyTopicChips" aria-label="常用领域">
+            <button class="chip" type="button" data-topic="ai">AI</button>
+            <button class="chip" type="button" data-topic="programming">编程</button>
+            <button class="chip" type="button" data-topic="robotics">机器人</button>
+            <button class="chip" type="button" data-topic="design">设计</button>
+            <button class="chip" type="button" data-topic="business">商业</button>
+            <button class="chip" type="button" data-topic="medicine">医学</button>
+            <button class="chip" type="button" data-topic="education">教育</button>
+          </div>
+          <div class="daily-topic-history" id="dailyTopicHistory" aria-label="最近搜索领域"></div>
+
+          <p class="daily-status" id="dailyRadarStatus">输入领域后搜索 GitHub 热点、论文和单词。</p>
+
+          <div class="daily-radar-grid">
+            <section class="daily-radar-card" aria-labelledby="dailyGithubTitle">
+              <div class="daily-card-head">
+                <h3 id="dailyGithubTitle">GitHub 热点</h3>
+                <span class="type-mark">项目</span>
+              </div>
+              <p class="radar-guide">来自 GitHub Search，偏向近期创建或更新、已有一定 star 的仓库。适合快速发现新工具、开源项目和可收藏的网站入口。</p>
+              <div class="radar-list" id="dailyGithubList"></div>
+            </section>
+
+            <section class="daily-radar-card" aria-labelledby="dailyPapersTitle">
+              <div class="daily-card-head">
+                <h3 id="dailyPapersTitle">论文推荐</h3>
+                <span class="type-mark">论文</span>
+              </div>
+              <p class="radar-guide">优先搜索 arXiv 标题、摘要和分类；AI 相关主题会补充 Hugging Face Daily Papers 社区热点。摘要只做快速判断，深读请打开原文。</p>
+              <div class="radar-list" id="dailyPapersList"></div>
+            </section>
+
+            <section class="daily-radar-card word-study-panel" aria-labelledby="dailyWordsTitle">
+              <div class="daily-card-head">
+                <div>
+                  <h3 id="dailyWordsTitle">四六级单词记忆</h3>
+                  <p id="dailyWordProgressText" class="word-progress-text">0 / 10</p>
+                </div>
+                <label class="mini-select" for="dailyWordLevel">
+                  <span>级别</span>
+                  <select id="dailyWordLevel">
+                    <option value="cet4">CET-4</option>
+                    <option value="cet6">CET-6</option>
+                  </select>
+                </label>
+              </div>
+              <p class="radar-guide">每组 10 个词，英文和中文同时显示；点“换一组”继续背下一批。</p>
+              <p class="daily-exam-window" id="dailyExamWindow"></p>
+              <div class="word-list" id="dailyWordsList"></div>
+              <div class="word-study-actions">
+                <button class="button subtle" id="dailyChangeBatch" type="button">换一组</button>
+              </div>
+            </section>
+          </div>
+        </section>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog toolbox-dialog" id="toolboxDialog" aria-labelledby="toolboxDialogTitle">
+      <div class="dialog-panel">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">Obsession toolbox</p>
+            <h2 id="toolboxDialogTitle">百宝箱</h2>
+          </div>
+          <button class="icon-button" id="closeToolboxDialog" type="button" aria-label="关闭">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div class="toolbox-dialog-body" id="toolboxDialogBody"></div>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog qr-dialog" id="qrDialog" aria-labelledby="qrCardTitle">
+      <div class="dialog-panel">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">扫码打开</p>
+            <h2 id="qrCardTitle">二维码</h2>
+          </div>
+          <button class="icon-button" id="closeQrDialog" type="button" aria-label="关闭">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div class="qr-dialog-body">
+          <p class="qr-dialog-label" id="qrDialogLabel"></p>
+          <div class="qr-canvas-wrap"><canvas id="qrCanvas" width="280" height="280" role="img" aria-label="内容二维码"></canvas></div>
+          <p class="qr-dialog-url" id="qrDialogUrl"></p>
+          <div class="dialog-actions">
+            <button class="button subtle" id="qrDialogCopy" type="button">复制内容</button>
+            <button class="button subtle" id="qrDialogDownload" type="button">保存图片</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog manage-dialog" id="manageDialog" aria-labelledby="manageDialogTitle">
+      <div class="dialog-panel">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">Taxonomy</p>
+            <h2 id="manageDialogTitle">管理分类和标签</h2>
+          </div>
+          <button class="icon-button" id="closeManageDialog" type="button" aria-label="关闭">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+
+        <div class="manager-grid">
+          <section class="manager-section" aria-labelledby="categoryManagerTitle">
+            <h3 id="categoryManagerTitle">分类</h3>
+            <form class="inline-form" id="categoryForm">
+              <label class="visually-hidden" for="categoryNameInput">新增分类</label>
+              <input id="categoryNameInput" name="name" autocomplete="off" placeholder="新增分类">
+              <button class="button primary" type="submit">添加</button>
+            </form>
+            <div class="manager-list" id="categoryManagerList"></div>
+          </section>
+
+          <section class="manager-section" aria-labelledby="tagManagerTitle">
+            <h3 id="tagManagerTitle">标签</h3>
+            <form class="inline-form" id="tagForm">
+              <label class="visually-hidden" for="tagNameInput">新增标签</label>
+              <input id="tagNameInput" name="name" autocomplete="off" placeholder="新增标签">
+              <button class="button primary" type="submit">添加</button>
+            </form>
+            <div class="manager-list" id="tagManagerList"></div>
+          </section>
+        </div>
+
+        <section class="manager-section admin-only-control" id="totpManagerSection" hidden aria-labelledby="totpManagerTitle">
+          <h3 id="totpManagerTitle">2FA 令牌 (TOTP)</h3>
+          <p class="manager-note">保存 TOTP 密钥以生成双因子认证码。密钥加密存储在云端，仅管理员可访问。</p>
+          <form class="inline-form" id="totpForm">
+            <label class="visually-hidden" for="totpLabelInput">令牌名称</label>
+            <input id="totpLabelInput" name="label" autocomplete="off" placeholder="令牌名称 (如: GitHub, AWS)">
+            <label class="visually-hidden" for="totpSecretInput">密钥</label>
+            <input id="totpSecretInput" name="secret" autocomplete="off" placeholder="Base32 密钥 (从服务商获取)">
+            <label class="visually-hidden" for="totpIssuerInput">签发者</label>
+            <input id="totpIssuerInput" name="issuer" autocomplete="off" placeholder="签发者 (默认: SparkBox)">
+            <button class="button primary" type="submit">添加</button>
+            <button class="button subtle" id="generateTotpSecretButton" type="button">生成密钥</button>
+          </form>
+          <div class="manager-list" id="totpManagerList"></div>
+        </section>
+
+        <section class="manager-section admin-only-control" id="duplicateManagerSection" hidden aria-labelledby="duplicateManagerTitle">
+          <h3 id="duplicateManagerTitle">可能重复</h3>
+          <div class="duplicate-manager" id="duplicateManagerList"></div>
+        </section>
+
+        <section class="manager-section admin-only-control" id="adminHealthPanel" hidden aria-labelledby="adminHealthTitle">
+          <h3 id="adminHealthTitle">站点健康</h3>
+          <div class="admin-health" id="adminHealthList"></div>
+        </section>
+
+        <section class="manager-section admin-only-control" id="deletedItemsSection" hidden aria-labelledby="deletedItemsTitle">
+          <h3 id="deletedItemsTitle">最近删除</h3>
+          <div class="deleted-undo-list" id="deletedUndoList"></div>
+        </section>
+
+        <p class="backup-status" id="backupImportStatus" hidden></p>
+
+        <p class="manager-note">重命名或删除分类会更新云端和本机收藏。标签管理保存在当前浏览器。</p>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog manage-dialog" id="duplicatesDialog" aria-labelledby="duplicatesDialogTitle">
+      <div class="dialog-panel">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">Duplicate review</p>
+            <h2 id="duplicatesDialogTitle">重复项管理</h2>
+          </div>
+          <button class="icon-button" id="closeDuplicatesDialog" type="button" aria-label="关闭">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div class="duplicates-dialog-body" id="duplicatesDialogBody"></div>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog manage-dialog" id="backupPreviewDialog" aria-labelledby="backupPreviewTitle">
+      <div class="dialog-panel">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">Backup check</p>
+            <h2 id="backupPreviewTitle">导入前预览</h2>
+          </div>
+          <button class="icon-button" id="closeBackupPreview" type="button" aria-label="关闭">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div class="backup-preview" id="backupPreviewBody"></div>
+        <div class="dialog-actions">
+          <button class="button danger" id="cancelBackupImport" type="button">取消</button>
+          <button class="button secondary" id="retryBackupImport" type="button" hidden>重试失败项</button>
+          <button class="button primary" id="confirmBackupImport" type="button">确认导入</button>
+        </div>
+      </div>
+    </dialog>
+
+    <template id="linkCardTemplate">
+      <article class="link-card">
+        <label class="bulk-select" hidden>
+          <input type="checkbox">
+          <span>选择</span>
+        </label>
+        <div class="card-media is-placeholder">
+          <img class="card-image" alt="">
+          <span class="card-placeholder">AI</span>
+        </div>
+        <div class="card-top">
+          <span class="category-pill"></span>
+          <span class="card-badges">
+            <span class="type-mark">网站</span>
+            <span class="use-case-mark" hidden></span>
+            <span class="visibility-mark"></span>
+            <span class="duplicate-mark" hidden>可能重复</span>
+            <span class="favorite-mark" hidden>置顶</span>
+          </span>
+        </div>
+        <h3><a class="card-title" target="_blank" rel="noopener noreferrer"></a></h3>
+        <p class="card-host"></p>
+        <div class="card-description"></div>
+        <div class="card-tags"></div>
+        <div class="card-note"></div>
+        <div class="card-actions">
+          <a class="button-link" target="_blank" rel="noopener noreferrer">打开</a>
+          <button class="copy-button" type="button">复制网址</button>
+          <button class="edit-button" type="button" hidden>编辑</button>
+          <details class="card-more">
+            <summary>更多操作</summary>
+            <div class="card-more-panel" role="group" aria-label="更多收藏操作">
+              <button class="later-button" type="button" aria-pressed="false">稍后</button>
+              <button class="qr-button" type="button">二维码</button>
+              <button class="reader-button button subtle" type="button">正文/摘录</button>
+              <button class="visibility-button" type="button" hidden>设为私有</button>
+              <button class="delete-button" type="button" hidden>移除</button>
+            </div>
+          </details>
+        </div>
+      </article>
+    </template>
+
+    <template id="noteCardTemplate">
+      <article class="link-card note-card">
+        <label class="bulk-select" hidden>
+          <input type="checkbox">
+          <span>选择</span>
+        </label>
+        <div class="card-top">
+          <span class="category-pill"></span>
+          <span class="card-badges">
+            <span class="type-mark">笔记</span>
+            <span class="use-case-mark" hidden></span>
+            <span class="visibility-mark"></span>
+            <span class="duplicate-mark" hidden>可能重复</span>
+            <span class="favorite-mark" hidden>置顶</span>
+          </span>
+        </div>
+        <h3><button class="note-title" type="button"></button></h3>
+        <p class="card-host">独立笔记</p>
+        <div class="card-description note-content-preview"></div>
+        <div class="card-tags"></div>
+        <div class="card-actions">
+          <button class="read-note-button button-link" type="button">阅读全文</button>
+          <button class="edit-button" type="button" hidden>编辑</button>
+          <details class="card-more" hidden>
+            <summary>更多操作</summary>
+            <div class="card-more-panel" role="group" aria-label="更多笔记操作">
+              <button class="visibility-button" type="button" hidden>设为公开</button>
+              <button class="delete-button" type="button" hidden>删除</button>
+            </div>
+          </details>
+        </div>
+      </article>
+    </template>
+
+    <template id="managerItemTemplate">
+      <div class="manager-item">
+        <span class="manager-name"></span>
+        <div class="manager-actions">
+          <button class="text-button rename-button" type="button">重命名</button>
+          <button class="text-button danger-button delete-taxonomy-button" type="button">删除</button>
+        </div>
+      </div>
+    </template>
+
+    <template id="totpItemTemplate">
+      <div class="manager-item totp-item">
+        <div class="totp-item-info">
+          <span class="totp-item-label"></span>
+          <span class="totp-item-issuer"></span>
+        </div>
+        <div class="totp-item-code">
+          <span class="totp-code-value"></span>
+          <div class="totp-progress-bar"><span class="totp-progress-fill"></span></div>
+        </div>
+        <div class="manager-actions">
+          <button class="text-button copy-totp-button" type="button" aria-label="复制验证码">复制</button>
+          <button class="text-button edit-totp-button" type="button">编辑</button>
+          <button class="text-button danger-button delete-totp-button" type="button">删除</button>
+        </div>
+      </div>
+    </template>
+
+    <dialog class="app-dialog action-dialog" id="actionDialog" aria-labelledby="actionDialogTitle">
+      <form method="dialog" class="dialog-card">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">Confirm</p>
+            <h2 id="actionDialogTitle">确认操作</h2>
+          </div>
+          <button class="icon-button" id="actionDialogClose" type="button" aria-label="关闭">×</button>
+        </div>
+        <div class="dialog-body">
+          <div class="action-dialog-message" id="actionDialogMessage"></div>
+          <div class="action-dialog-details" id="actionDialogDetails" hidden></div>
+          <label class="field action-dialog-input" id="actionDialogInputWrap" hidden>
+            <span id="actionDialogInputLabel">名称</span>
+            <input id="actionDialogInput" type="text" autocomplete="off">
+          </label>
+        </div>
+        <div class="dialog-actions">
+          <button class="button subtle" id="actionDialogCancel" type="button">取消</button>
+          <button class="button primary" id="actionDialogConfirm" type="button">确认</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+      <span class="toast-message" id="toastMessage"></span>
+      <button class="toast-action" id="toastAction" type="button" hidden></button>
+    </div>
+
+    <script src="markdown.js"></script>
+    <script src="links-data.js"></script>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

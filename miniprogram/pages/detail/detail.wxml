@@ -1,0 +1,31 @@
+<view class="page {{theme}}">
+  <view wx:if="{{item}}">
+    <view class="card-top">
+      <view>
+        <text class="pill">{{item.category}}</text>
+        <text wx:if="{{item.type === 'note'}}" class="pill type-pill">笔记</text>
+        <text wx:if="{{item.isPrivate}}" class="pill private-pill">私密</text>
+      </view>
+      <text wx:if="{{item.favorite}}" class="fav">置顶</text>
+    </view>
+    <text class="detail-title">{{item.title}}</text>
+    <text class="card-host">{{item.host}}</text>
+    <text class="card-desc">{{item.description}}</text>
+    <text wx:if="{{item.type === 'note' && item.content}}" class="detail-content" selectable="{{true}}">{{item.content}}</text>
+    <view class="card-tags">
+      <text wx:for="{{item.tags}}" wx:key="*this" class="chip">#{{item}}</text>
+    </view>
+    <view class="card-actions">
+      <button wx:if="{{item.url}}" class="btn primary" bindtap="openWeb">打开网页</button>
+      <button wx:if="{{item.url}}" class="btn" bindtap="copyLink">复制链接</button>
+      <button class="btn" bindtap="goHome">回到首页</button>
+    </view>
+    <view class="footer">「打开网页」用小程序内网页视图渲染；真机需要把该域名加进业务域名白名单，否则退回复制链接。</view>
+  </view>
+
+  <view wx:else class="empty">
+    <text class="empty-title">内容不存在</text>
+    <text class="empty-note">回到首页重新选择。</text>
+    <button class="btn" bindtap="goHome">回到首页</button>
+  </view>
+</view>

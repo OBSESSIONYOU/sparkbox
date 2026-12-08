@@ -1,0 +1,36 @@
+.dev.vars
+.wrangler/
+wrangler.local.jsonc
+wrangler.local.json
+node_modules/
+dist/
+*-check.png
+backups/
+.workbuddy/
+.workbuddy-ai/
+.dsh-project-memory/
+artifacts/
+.live-pages.html
+debug.log
+miniprogram/data/
+
+# Local credentials and database exports must stay out of source control.
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+!.env.example
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.secret
+*.pem
+*.key
+*.sql
+!migrations/*.sql
+
+# Local Python check artifacts
+__pycache__/
+*.py[cod]

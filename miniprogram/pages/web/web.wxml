@@ -1,0 +1,17 @@
+<view class="page {{theme}}">
+  <block wx:if="{{mode === 'guide'}}">
+    <view class="panel">
+      <text class="panel-kicker">准备打开</text>
+      <text class="panel-title">{{title || host}}</text>
+      <text class="panel-url" selectable="{{true}}">{{url}}</text>
+      <text class="panel-note">微信小程序没有直接拉起系统浏览器的接口。想“点一下就看到网页”，用下面的网页视图；真机需要把 {{host}} 加进小程序后台的「业务域名」。</text>
+      <view class="panel-actions">
+        <button class="btn primary" bindtap="openWebView">用网页视图打开</button>
+        <button class="btn" bindtap="copyLink">复制链接</button>
+        <button class="btn ghost" bindtap="back">返回</button>
+      </view>
+      <text class="panel-hint">复制后在手机或电脑浏览器里粘贴，就能用完整功能的网页版。</text>
+    </view>
+  </block>
+  <web-view wx:else src="{{url}}" binderror="onWebError"></web-view>
+</view>

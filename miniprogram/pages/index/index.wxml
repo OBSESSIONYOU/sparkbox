@@ -1,0 +1,132 @@
+<view class="page {{theme}}">
+  <view class="hero">
+    <view class="brand" bindlongpress="openAdminSheet">
+      <view class="brand-mark">OB</view>
+      <view class="brand-text">
+        <text class="brand-name">SparkBox</text>
+        <text class="brand-note">{{admin ? '管理员视图 · 含私密收藏' : '收藏与笔记 · 长按图标输入口令'}}</text>
+      </view>
+    </view>
+    <button class="theme-btn" bindtap="toggleTheme">{{theme === 'night' ? '☀ 日间' : '☾ 夜间'}}</button>
+  </view>
+
+  <text class="hero-title">收藏、笔记与学习入口。</text>
+  <text class="hero-sub">只读预览：按分类分组、搜索、标签筛选、详情与复制链接。管理功能仍在网页版。</text>
+
+  <view class="metrics">
+    <view class="metric">
+      <text class="metric-value">{{totalLinks}}</text>
+      <text class="metric-label">网站收藏</text>
+    </view>
+    <view class="metric">
+      <text class="metric-value">{{totalNotes}}</text>
+      <text class="metric-label">独立笔记</text>
+    </view>
+    <view class="metric">
+      <text class="metric-value">{{tags.length}}</text>
+      <text class="metric-label">标签</text>
+    </view>
+    <view wx:if="{{admin}}" class="metric">
+      <text class="metric-value">{{privateCount}}</text>
+      <text class="metric-label">私密</text>
+    </view>
+  </view>
+
+  <view class="controls">
+    <view class="search-box">
+      <text class="search-icon">⌕</text>
+      <input
+        class="search-input"
+        value="{{query}}"
+        placeholder="搜索标题、标签或描述"
+        placeholder-class="search-placeholder"
+        confirm-type="search"
+        bindinput="onSearch"
+      />
+      <text wx:if="{{query}}" class="search-clear" catchtap="clearSearch">×</text>
+    </view>
+    <view class="filter-block">
+      <text class="filter-label">分类</text>
+      <scroll-view class="tag-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+        <view class="tag-row">
+          <view class="tag cat {{activeCategory === '' ? 'is-active' : ''}}" data-category="" bindtap="onCategoryTap">
+            全部<text class="tag-count">{{items.length}}</text>
+          </view>
+          <view
+            wx:for="{{categories}}"
+            wx:key="name"
+            class="tag cat {{activeCategory === item.name ? 'is-active' : ''}}"
+            data-category="{{item.name}}"
+            bindtap="onCategoryTap"
+          >{{item.name}}<text class="tag-count">{{item.count}}</text></view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="filter-block">
+      <text class="filter-label">标签</text>
+      <scroll-view class="tag-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+      <view class="tag-row">
+        <view class="tag {{activeTag === '' ? 'is-active' : ''}}" data-tag="" bindtap="onTagTap">全部</view>
+        <view
+          wx:for="{{tags}}"
+          wx:key="*this"
+          class="tag {{activeTag === item ? 'is-active' : ''}}"
+          data-tag="{{item}}"
+          bindtap="onTagTap"
+        >#{{item}}</view>
+      </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <view class="list">
+    <view wx:for="{{groups}}" wx:key="name" wx:for-item="group" class="group">
+      <view class="group-head">
+        <text class="group-name">{{group.name}}</text>
+        <text class="group-count">{{group.count}} 条</text>
+      </view>
+      <view
+        wx:for="{{group.items}}"
+        wx:key="id"
+        wx:for-item="item"
+        class="card"
+        data-id="{{item.id}}"
+        bindtap="openDetail"
+      >
+      <view wx:if="{{item.type === 'note' || item.isPrivate || item.favorite}}" class="card-top">
+        <view>
+          <text wx:if="{{item.type === 'note'}}" class="pill type-pill">笔记</text>
+          <text wx:if="{{item.isPrivate}}" class="pill private-pill">私密</text>
+        </view>
+        <text wx:if="{{item.favorite}}" class="fav">置顶</text>
+      </view>
+      <text class="card-title">{{item.title}}</text>
+      <text class="card-host">{{item.host}}</text>
+      <text class="card-desc">{{item.description}}</text>
+      <view class="card-tags">
+        <text wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this" class="chip">#{{tag}}</text>
+      </view>
+      <view class="card-actions">
+        <button wx:if="{{item.url}}" class="btn primary" data-url="{{item.url}}" data-title="{{item.title}}" catchtap="openWeb">打开</button>
+        <button wx:if="{{item.url}}" class="btn" data-url="{{item.url}}" catchtap="copyLink">复制链接</button>
+        <button class="btn" data-id="{{item.id}}" catchtap="openDetail">查看详情</button>
+      </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{filtered.length === 0}}" class="empty">
+    <text class="empty-title">没有匹配的内容</text>
+    <text class="empty-note">换一个关键词、分类或标签试试。</text>
+    <button wx:if="{{query || activeTag || activeCategory}}" class="btn" bindtap="resetFilters">清空筛选</button>
+  </view>
+
+  <view class="footer">
+    <text class="footer-line">数据：{{sourceLabel}} · {{feedDetail}}</text>
+    <text wx:if="{{statsTruncated}}" class="footer-line">已翻到单次上限，云端还有更多内容。</text>
+    <text class="footer-line">{{sourceHint}}</text>
+    <text wx:if="{{admin}}" class="footer-line">长按左上角图标可切换或退出口令。</text>
+    <text class="footer-line">小程序预览不包含编辑、TOTP 与百宝箱。</text>
+  </view>
+</view>

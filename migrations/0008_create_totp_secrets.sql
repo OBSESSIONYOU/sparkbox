@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS totp_secrets (
+  id TEXT PRIMARY KEY,
+  label TEXT NOT NULL,
+  issuer TEXT NOT NULL DEFAULT 'SparkBox',
+  secret TEXT NOT NULL,
+  digits INTEGER NOT NULL DEFAULT 6,
+  period INTEGER NOT NULL DEFAULT 30,
+  algorithm TEXT NOT NULL DEFAULT 'SHA1',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_totp_secrets_label ON totp_secrets(label);

@@ -1,0 +1,14 @@
+title = "Privacy Guard - default credential rules"
+
+[extend]
+useDefault = true
+
+# RFC 6238 public vector, restricted to the exact value AND test file.
+[[rules]]
+id = "generic-api-key"
+[[rules.allowlists]]
+description = "RFC 6238 public test vector only"
+condition = "AND"
+paths = ['''^tests/totp\.test\.mjs$''']
+regexTarget = "secret"
+regexes = ['''^GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ$''']

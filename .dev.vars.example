@@ -1,0 +1,19 @@
+# Copy this file to `.dev.vars` for local `wrangler pages dev` testing.
+# Never commit `.dev.vars` to Git.
+
+# Required: administrator login password (choose a strong random passphrase).
+ADMIN_TOKEN=change-me-to-a-strong-random-password
+
+# Recommended: dedicated HMAC signing key for HttpOnly admin session cookies.
+# Generate with: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+SESSION_SECRET=
+
+# Optional: enables AI URL analysis, screenshot link recognition, and Chinese summaries in Daily Radar.
+OPENAI_API_KEY=
+OPENAI_BASE_URL=https://api.openai.com/v1
+OPENAI_MODEL=gpt-4o-mini
+OPENAI_API_MODE=auto
+
+# Optional: enables AES-256-GCM encryption at rest for cloud 2FA (TOTP) secrets in D1.
+# Generate with: node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+TOTP_ENCRYPTION_KEY=

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>收藏到 SparkBox</title>
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>收藏到 SparkBox</h1>
+      <div class="preview" id="preview" hidden>
+        <p id="page-title"></p>
+        <p id="page-host"></p>
+      </div>
+      <form id="capture" hidden>
+        <label for="category">分类</label>
+        <select id="category" required></select>
+        <div id="new-category" hidden>
+          <label for="custom-category">新分类名称</label>
+          <input id="custom-category" maxlength="80" autocomplete="off">
+        </div>
+        <button id="save" type="submit" disabled>保存为私有收藏</button>
+      </form>
+      <p id="status" role="status"></p>
+      <button type="button" id="retry" hidden>重试读取分类</button>
+      <button type="button" id="login" hidden>打开 SparkBox 登录</button>
+      <details id="site-settings" class="site-settings">
+        <summary>站点设置</summary>
+        <form id="site-form">
+          <label for="site-origin">你的 SparkBox 网址</label>
+          <input id="site-origin" type="url" placeholder="https://your-site.pages.dev" autocomplete="off" required>
+          <button type="submit" id="save-site">保存站点地址</button>
+        </form>
+      </details>
+    </main>
+  </body>
+</html>

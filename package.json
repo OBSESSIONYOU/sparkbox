@@ -1,0 +1,33 @@
+{
+    "type": "module",
+    "scripts": {
+        "test": "node --test tests/*.test.mjs",
+        "check": "node --check app.js && node --check links-data.js",
+        "check:functions": "node scripts/check-functions.mjs",
+        "check:miniprogram": "node scripts/check-miniprogram.mjs",
+        "build": "node scripts/build.mjs",
+        "deploy": "npm run build && npx wrangler pages deploy dist --branch=main --commit-dirty=true",
+        "backup": "node scripts/backup.mjs",
+        "backup:push": "node scripts/backup.mjs push",
+        "backup:decrypt": "node scripts/backup.mjs decrypt",
+        "backup:verify": "node scripts/backup.mjs verify",
+        "test:smoke": "node --test tests/smoke.playwright.mjs",
+        "test:lazy": "node --test tests/lazy-loading.playwright.mjs",
+        "test:collection": "node --test tests/collection.playwright.mjs tests/collection-behavior.playwright.mjs",
+        "test:reliability": "node --test tests/reliability.playwright.mjs tests/reading-drafts.playwright.mjs tests/collection-polish.playwright.mjs",
+        "test:browsing": "node --test --test-concurrency=1 tests/collection-browsing.playwright.mjs tests/filter-views.playwright.mjs tests/collection-refinement.playwright.mjs",
+        "test:ui": "node --test tests/ui-refresh.playwright.mjs",
+        "test:theme": "node --test tests/ui-theme.playwright.mjs",
+        "test:export": "node --test tests/export-category.playwright.mjs",
+        "verify:pwa": "node tests/pwa-verify.mjs",
+        "verify": "npm run test && npm run check && npm run check:functions && npm run check:miniprogram && npm run test:smoke && npm run test:lazy && npm run test:collection && npm run test:reliability && npm run test:browsing && npm run test:interaction && npm run test:ui && npm run test:theme && npm run test:export && npm run test:display && npm run test:reading-flow && npm run verify:pwa",
+        "test:interaction": "node --test --test-concurrency=1 tests/interaction-integrity.playwright.mjs tests/interaction-filters.playwright.mjs",
+        "test:display": "node --test --test-concurrency=1 tests/collection-display.playwright.mjs tests/tag-lookup.playwright.mjs",
+        "test:reading-flow": "node --test --test-concurrency=1 tests/note-reading.playwright.mjs tests/card-tags.playwright.mjs tests/reading-flow.playwright.mjs"
+    },
+    "devDependencies": {
+        "esbuild": "^0.28.2",
+        "fflate": "0.8.3",
+        "playwright": "^1.64.1"
+    }
+}

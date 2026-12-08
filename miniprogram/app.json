@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail",
+    "pages/web/web"
+  ],
+  "window": {
+    "navigationBarTitleText": "SparkBox 预览",
+    "navigationBarBackgroundColor": "#fbf7e7",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#fbf7e7",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
